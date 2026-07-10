@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MC Mobile Community • Staff Handbook</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+:root{
+
+--green:#55ff77;
+--green-dark:#2fc652;
+
+--bg:#090909;
+--sidebar:#111111;
+--card:#171717;
+--border:#2b2b2b;
+
+--text:#ffffff;
+--gray:#cfcfcf;
+
+--radius:16px;
+
+}
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+font-family:Inter,sans-serif;
+
+background:#090909;
+
+color:white;
+
+overflow-x:hidden;
+
+}
+
+/* Animated Background */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+background:
+
+linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.88)),
+
+radial-gradient(circle at top right,
+rgba(85,255,119,.10),
+transparent 45%),
+
+radial-gradient(circle at bottom left,
+rgba(85,255,119,.06),
+transparent 50%);
+
+z-index:-2;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+background-image:
+
+linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+
+background-size:50px 50px;
+
+z-index:-1;
+
+}
+
+/* Sidebar */
+
+.sidebar{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:290px;
+
+height:100vh;
+
+background:rgba(15,15,15,.95);
+
+backdrop-filter:blur(16px);
+
+border-right:1px solid var(--border);
+
+padding:28px;
+
+overflow:auto;
+
+}
+
+.logo{
+
+font-family:VT323;
+
+font-size:48px;
+
+color:var(--green);
+
+}
+
+.subtitle{
+
+color:#888;
+
+margin-bottom:30px;
+
+}
+
+.search{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+outline:none;
+
+background:#202020;
+
+color:white;
+
+border-radius:10px;
+
+margin-bottom:25px;
+
+}
+
+.nav{
+
+display:flex;
+
+flex-direction:column;
+
+gap:10px;
+
+}
+
+.nav a{
+
+display:flex;
+
+align-items:center;
+
+gap:14px;
+
+padding:15px;
+
+border-radius:12px;
+
+text-decoration:none;
+
+color:white;
+
+transition:.25s;
+
+}
+
+.nav a:hover{
+
+background:#1e1e1e;
+
+color:var(--green);
+
+transform:translateX(5px);
+
+}
+
+.nav i{
+
+width:20px;
+
+text-align:center;
+
+color:var(--green);
+
+}
+
+/* Main */
+
+main{
+
+margin-left:290px;
+
+}
+
+/* Hero */
+
+.hero{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:40px;
+
+}
+
+.hero-box{
+
+max-width:900px;
+
+background:rgba(18,18,18,.82);
+
+border:1px solid rgba(85,255,119,.15);
+
+border-radius:22px;
+
+padding:70px;
+
+text-align:center;
+
+backdrop-filter:blur(12px);
+
+box-shadow:0 0 40px rgba(0,0,0,.35);
+
+}
+
+.hero h1{
+
+font-family:VT323;
+
+font-size:90px;
+
+color:var(--green);
+
+letter-spacing:3px;
+
+text-shadow:0 0 20px rgba(85,255,119,.35);
+
+margin-bottom:20px;
+
+}
+
+.hero p{
+
+font-size:22px;
+
+color:#ddd;
+
+line-height:1.8;
+
+margin-bottom:35px;
+
+}
+
+.button{
+
+display:inline-flex;
+
+align-items:center;
+
+gap:10px;
+
+padding:16px 32px;
+
+background:linear-gradient(var(--green),var(--green-dark));
+
+border-radius:12px;
+
+text-decoration:none;
+
+color:#111;
+
+font-weight:700;
+
+transition:.25s;
+
+}
+
+.button:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 0 25px rgba(85,255,119,.35);
+
+}
+
+.container{
+
+width:min(1200px,92%);
+
+margin:auto;
+
+padding-bottom:100px;
+
+}
+
+.section{
+
+background:rgba(18,18,18,.90);
+
+border:1px solid var(--border);
+
+border-radius:18px;
+
+padding:35px;
+
+margin-bottom:40px;
+
+}
+
+.section-title{
+
+font-family:VT323;
+
+font-size:42px;
+
+color:var(--green);
+
+margin-bottom:25px;
+
+display:flex;
+
+align-items:center;
+
+gap:14px;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+
+gap:22px;
+
+}
+
+.card{
+
+background:#111;
+
+border:1px solid var(--border);
+
+border-radius:14px;
+
+padding:25px;
+
+transition:.25s;
+
+}
+
+.card:hover{
+
+border-color:var(--green);
+
+transform:translateY(-7px);
+
+}
+
+.card i{
+
+font-size:28px;
+
+color:var(--green);
+
+margin-bottom:18px;
+
+}
+
+.card p{
+
+margin-top:10px;
+
+color:#ccc;
+
+line-height:1.8;
+
+}
+
+.format{
+
+margin-top:18px;
+
+background:#0b0b0b;
+
+border-left:4px solid var(--green);
+
+padding:18px;
+
+border-radius:10px;
+
+font-family:monospace;
+
+white-space:pre-wrap;
+
+line-height:1.8;
+
+overflow:auto;
+
+}
+
+@media(max-width:900px){
+
+.sidebar{
+
+position:relative;
+
+width:100%;
+
+height:auto;
+
+}
+
+main{
+
+margin-left:0;
+
+}
+
+.hero h1{
+
+font-size:54px;
+
+}
+
+.hero-box{
+
+padding:40px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+<div class="logo">MC MOBILE</div>
+
+<div class="subtitle">Official Staff Handbook</div>
+
+<input class="search" placeholder="Search...">
+
+<div class="nav">
+
+<a href="#welcome"><i class="fa-solid fa-house"></i>Home</a>
+
+<a href="#rules"><i class="fa-solid fa-shield-halved"></i>Rules</a>
+
+<a href="#tickets"><i class="fa-solid fa-ticket"></i>Tickets</a>
+
+<a href="#tests"><i class="fa-solid fa-trophy"></i>High Tests</a>
+
+<a href="#punishments"><i class="fa-solid fa-gavel"></i>Punishments</a>
+
+<a href="#credits"><i class="fa-solid fa-crown"></i>Credits</a>
+
+</div>
+
+</aside>
+
+<main>
+
+<section class="hero">
+
+<div class="hero-box">
+
+<h1>MC MOBILE</h1>
+
+<p>
+
+Professional Staff Handbook
+
+</p>
+
+<a href="#welcome" class="button">
+
+<i class="fa-solid fa-book-open"></i>
+
+Open Handbook
+
+</a>
+
+</div>
+
+</section>
+
+<div class="container">
+  <!-- ==========================================
+     WELCOME
+========================================== -->
+
+<section class="section" id="welcome">
+
+<h2 class="section-title">
+<i class="fa-solid fa-book-open"></i>
+Welcome
+</h2>
+
+<p style="font-size:18px;color:#d8d8d8;line-height:1.9;margin-bottom:35px;">
+
+Welcome to the official <span style="color:#55ff77;font-weight:700;">MC Mobile Community Staff Handbook.</span>
+
+This handbook contains the official staff guidelines, punishment ladder, ticket formats, testing procedures and moderation standards.
+
+Every staff member is expected to know and follow everything listed in this handbook.
+
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<i class="fa-solid fa-user-shield"></i>
+
+<h3>Professional Staff</h3>
+
+<p>
+
+Remain respectful and professional whenever speaking to members.
+
+You represent the entire community.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-scale-balanced"></i>
+
+<h3>Fair Moderation</h3>
+
+<p>
+
+Punishments should always be consistent, reasonable and supported with evidence.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-headset"></i>
+
+<h3>Help Members</h3>
+
+<p>
+
+Support members through reports, tickets, migrations and general questions.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-bolt"></i>
+
+<h3>Stay Active</h3>
+
+<p>
+
+Active staff keep the community organized and enjoyable for everyone.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     QUICK STATS
+========================================== -->
+
+<section class="section">
+
+<h2 class="section-title">
+
+<i class="fa-solid fa-chart-simple"></i>
+
+Community Overview
+
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<i class="fa-solid fa-book"></i>
+
+<h3>Handbook</h3>
+
+<p>
+
+Official documentation for all staff members.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<h3>Moderation</h3>
+
+<p>
+
+Clear rules ensure every punishment remains fair.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-users"></i>
+
+<h3>Community</h3>
+
+<p>
+
+Professional staff create a better experience for everyone.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-clock"></i>
+
+<h3>Always Updated</h3>
+
+<p>
+
+This handbook may be updated whenever management changes policies.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     CREDITS
+========================================== -->
+
+<section class="section" id="credits">
+
+<h2 class="section-title">
+
+<i class="fa-solid fa-crown"></i>
+
+Credits
+
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<i class="fa-solid fa-code"></i>
+
+<h3>Syqoooo / Mental</h3>
+
+<p>
+
+• Website Development<br>
+
+• UI / UX Design<br>
+
+• Staff Handbook Development<br>
+
+• Project Lead
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-file-lines"></i>
+
+<h3>MainPojavCheats</h3>
+
+<p>
+
+• Original handbook formatting
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-heart"></i>
+
+<h3>MC Mobile Community</h3>
+
+<p>
+
+Special thanks to every staff member helping keep the community welcoming, professional and fair.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+  <!-- ==========================================
+     STAFF RULES
+========================================== -->
+
+<section class="section" id="rules">
+
+<h2 class="section-title">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+Staff Rules
+
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<i class="fa-solid fa-user-tie"></i>
+
+<h3>Professionalism</h3>
+
+<p>
+
+Remain respectful and professional at all times.
+
+Avoid slang such as "u", "ik", "fr", "ong", etc. while representing the server.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-scale-balanced"></i>
+
+<h3>Follow Server Rules</h3>
+
+<p>
+
+Staff members must follow the same rules as every player.
+
+Being staff never gives permission to ignore server rules.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-gavel"></i>
+
+<h3>No Abuse of Power</h3>
+
+<p>
+
+Never punish players without a valid reason and evidence.
+
+Always stay fair and consistent.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-handshake"></i>
+
+<h3>Stay Neutral</h3>
+
+<p>
+
+Listen to both sides before making decisions.
+
+Never allow friendships to influence moderation.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-lock"></i>
+
+<h3>Confidentiality</h3>
+
+<p>
+
+Never leak staff chats, screenshots, reports or private discussions.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-users"></i>
+
+<h3>Respect Staff</h3>
+
+<p>
+
+Respect higher staff members and work together as one team.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-circle-question"></i>
+
+<h3>Ask Questions</h3>
+
+<p>
+
+Unsure what to do?
+
+Ask higher staff before taking action.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-heart"></i>
+
+<h3>No Favoritism</h3>
+
+<p>
+
+Friends and regular members should always receive equal treatment.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-clock"></i>
+
+<h3>Stay Active</h3>
+
+<p>
+
+Help members with reports, tickets and moderation whenever possible.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-file-circle-check"></i>
+
+<h3>Log Actions</h3>
+
+<p>
+
+Record punishments whenever possible using Carl-bot, Wick or the server bot.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-ban"></i>
+
+<h3>No Power Tripping</h3>
+
+<p>
+
+Never threaten players with your permissions or abuse your authority.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-triangle-exclamation"></i>
+
+<h3>Staff Strikes</h3>
+
+<p>
+
+Breaking staff rules may result in staff strikes.
+
+Strikes expire after two weeks.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     IMPORTANT INFORMATION
+========================================== -->
+
+<section class="section">
+
+<h2 class="section-title">
+
+<i class="fa-solid fa-circle-info"></i>
+
+Important Information
+
+</h2>
+
+<div class="card">
+
+<p style="line-height:2;color:#d5d5d5;">
+
+<b style="color:#55ff77;">➜ Professional Language</b><br>
+
+Staff should communicate professionally in public channels.
+
+Avoid excessive abbreviations and slang.
+
+
+<br><br>
+
+<b style="color:#55ff77;">➜ Accepted Migrations</b><br>
+
+Only migrations from <b>MCTiers</b> and <b>PvPTiers</b> are accepted unless management states otherwise.
+
+
+<br><br>
+
+<b style="color:#55ff77;">➜ Evidence</b><br>
+
+Evidence should always be collected before issuing severe punishments.
+
+
+<br><br>
+
+<b style="color:#55ff77;">➜ Consistency</b><br>
+
+Punishments should always follow the punishment ladder unless management instructs otherwise.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     TICKET FORMATS
+========================================== -->
+
+<section class="section" id="tickets">
+
+<h2 class="section-title">
+
+<i class="fa-solid fa-ticket"></i>
+
+Ticket Formats
+
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<i class="fa-solid fa-headset"></i>
+
+<h3>Support Ticket</h3>
+
+<div class="format">
+
+Hi there @username,
+
+How may I assist you today?
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-flag"></i>
+
+<h3>Report Ticket</h3>
+
+<div class="format">
+
+Hi there @username,
+
+Could you provide evidence and explain the situation?
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-right-left"></i>
+
+<h3>Migration Ticket</h3>
+
+<div class="format">
+
+Hi there @username,
+
+Please provide your results and verify ownership of your account.
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-trophy"></i>
+
+<h3>High Test</h3>
+
+<div class="format">
+
+Hi there @username,
+
+Your first opponent will be an LT3 evaluator.
+
+After passing,
+
+an HT3 tester will conduct your final test.
+
+</div>
+
+</div>
+
+</div>
+
+</section><!-- ==========================================
+     HIGH TESTS
+========================================== -->
+
+<section class="section" id="tests">
+
+<h2 class="section-title">
+
+<i class="fa-solid fa-trophy"></i>
+
+High Tests
+
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<i class="fa-solid fa-user-check"></i>
+
+<h3>Evaluation Stage</h3>
+
+<p>
+
+Every applicant begins with an LT3 evaluator.
+
+Passing the evaluation is required before receiving the final test.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-medal"></i>
+
+<h3>Final Stage</h3>
+
+<p>
+
+An HT3 tester performs the final test.
+
+Management may change testing procedures whenever necessary.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-stopwatch"></i>
+
+<h3>Testing Reminder</h3>
+
+<p>
+
+Remain respectful during every test.
+
+Unsportsmanlike behaviour may immediately end the test.
+
+</p>
+
+</div>
+
+</div>
+
+<br><br>
+
+<h2 class="section-title">
+
+<i class="fa-solid fa-file-lines"></i>
+
+High Result Format
+
+</h2>
+
+<div class="format">
+
+@username
+
+IGN : Username
+
+Passed / Failed Tier Test
+
+Gamemode : Boxing / Nodebuff / Crystal
+
+Passed / Failed Evaluation
+
+Won/Lost 0-0 vs Opponent
+
+@High Result
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     PUNISHMENT SYSTEM
+========================================== -->
+
+<section class="section" id="punishments">
+
+<h2 class="section-title">
+
+<i class="fa-solid fa-gavel"></i>
+
+Punishment System
+
+</h2>
+
+<p style="margin-bottom:30px;color:#d8d8d8;">
+
+Punishments should remain fair, consistent and supported by evidence.
+
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<i class="fa-solid fa-comment-slash"></i>
+
+<h3>Inappropriate Behaviour</h3>
+
+<div class="format">
+
+1st • Warning
+
+2nd • 2 Hour Timeout
+
+3rd • 1 Day Timeout
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-fire"></i>
+
+<h3>Toxic Behaviour</h3>
+
+<div class="format">
+
+1st • Warning / 1 Hour Timeout
+
+2nd • 2 Hour Timeout
+
+3rd • 6 Hour Timeout
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-cross"></i>
+
+<h3>Religious Talk</h3>
+
+<div class="format">
+
+1st • Warning / 1 Hour Timeout
+
+2nd • 2 Hour Timeout
+
+3rd • 1 Day Timeout
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-ban"></i>
+
+<h3>Racism</h3>
+
+<div class="format">
+
+1st • 1 Hour Timeout
+
+2nd • 6 Hour Timeout
+
+3rd • 1 Day Timeout
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-user-xmark"></i>
+
+<h3>Harassment</h3>
+
+<div class="format">
+
+1st • Warning
+
+2nd • 1 Hour Timeout
+
+3rd • 6 Hour Timeout
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-user-shield"></i>
+
+<h3>Disrespect Staff</h3>
+
+<div class="format">
+
+1st • 2 Hour Timeout
+
+2nd • 1 Day Timeout
+
+3rd • 7 Day Timeout
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-gamepad"></i>
+
+<h3>Cheating</h3>
+
+<div class="format">
+
+1st • 75 Day Restriction
+
+2nd • 120 Day Restriction
+
+3rd • Permanent Restriction
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-user-secret"></i>
+
+<h3>Doxxing</h3>
+
+<div class="format">
+
+Permanent Ban
+
+Evidence Required
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-id-card"></i>
+
+<h3>Inappropriate Username</h3>
+
+<div class="format">
+
+1st • Warning / 1 Hour Timeout
+
+2nd • 2 Hour Timeout
+
+3rd • 1 Day Timeout
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-right-left"></i>
+
+<h3>Ban Evading</h3>
+
+<div class="format">
+
+1st • Double Previous Ban
+
+2nd • +1 Year
+
+3rd • Permanent Blacklist
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-hourglass-half"></i>
+
+<h3>Timeout Evading</h3>
+
+<div class="format">
+
+1st • Double Previous Timeout
+
+2nd • +10 Days
+
+3rd • +30 Days
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+<h3>Advertising</h3>
+
+<div class="format">
+
+1st • 1 Hour Mute
+
+2nd • 6 Hour Mute
+
+3rd • 1 Day Mute
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-repeat"></i>
+
+<h3>Loopholing Punishments</h3>
+
+<div class="format">
+
+1st • Double Previous Punishment
+
+2nd • +10 Days
+
+3rd • +15 Days
+
+</div>
+
+</div>
+
+</div>
+
+<br><br>
+
+<div class="card">
+
+<i class="fa-solid fa-circle-info"></i>
+
+<h3>Staff Reminder</h3>
+
+<p>
+
+Always collect evidence before issuing severe punishments.
+
+Permanent bans must always include evidence.
+
+Whenever possible, use Carl-bot, Wick, or the server bot to log punishments.
+
+Management may override punishments depending on the severity of an offense.
+
+</p>
+
+</div>
+
+</section><!-- =========================
+     FOOTER
+========================= -->
+
+<footer style="margin-top:80px;padding:60px 30px;background:#0d0d0d;border-top:1px solid #2b2b2b;text-align:center;">
+
+<h2 style="font-family:VT323;font-size:42px;color:#55ff77;margin-bottom:15px;">
+MC MOBILE COMMUNITY
+</h2>
+
+<p style="color:#aaa;line-height:1.8;max-width:700px;margin:auto;">
+Official Staff Handbook<br>
+Designed by <b style="color:#55ff77;">Syqoooo / Mental</b><br>
+Original handbook format by <b style="color:#55ff77;">MainPojavCheats</b>
+</p>
+
+<br>
+
+<div style="display:flex;justify-content:center;gap:20px;font-size:22px;">
+
+<a href="#" style="color:#55ff77;"><i class="fa-brands fa-discord"></i></a>
+
+<a href="#" style="color:#55ff77;"><i class="fa-solid fa-globe"></i></a>
+
+<a href="#" style="color:#55ff77;"><i class="fa-brands fa-github"></i></a>
+
+</div>
+
+</footer>
+
+</main>
+
+<!-- Scroll To Top -->
+
+<button id="topButton">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<style>
+
+#topButton{
+
+position:fixed;
+
+right:25px;
+
+bottom:25px;
+
+width:55px;
+
+height:55px;
+
+border:none;
+
+border-radius:50%;
+
+background:#55ff77;
+
+color:#111;
+
+font-size:20px;
+
+cursor:pointer;
+
+display:none;
+
+transition:.25s;
+
+box-shadow:0 0 20px rgba(85,255,119,.35);
+
+}
+
+#topButton:hover{
+
+transform:translateY(-4px);
+
+}
+
+.fade{
+
+opacity:0;
+
+transform:translateY(30px);
+
+transition:1s;
+
+}
+
+.fade.show{
+
+opacity:1;
+
+transform:none;
+
+}
+
+</style>
+
+<script>
+
+/* Fade Animation */
+
+const observer = new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".section").forEach(section=>{
+
+section.classList.add("fade");
+
+observer.observe(section);
+
+});
+
+/* Search */
+
+const search=document.querySelector(".search");
+
+search.addEventListener("keyup",()=>{
+
+const value=search.value.toLowerCase();
+
+document.querySelectorAll(".card").forEach(card=>{
+
+card.style.display=
+
+card.innerText.toLowerCase().includes(value)
+
+?
+
+"block"
+
+:
+
+"none";
+
+});
+
+});
+
+/* Scroll Button */
+
+const topButton=document.getElementById("topButton");
+
+window.addEventListener("scroll",()=>{
+
+topButton.style.display=
+
+window.scrollY>400
+
+?
+
+"block"
+
+:
+
+"none";
+
+});
+
+topButton.onclick=()=>{
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+};
+
+/* Active Navigation */
+
+const sections=document.querySelectorAll("section[id]");
+
+const navLinks=document.querySelectorAll(".nav a");
+
+window.addEventListener("scroll",()=>{
+
+let current="";
+
+sections.forEach(section=>{
+
+const top=section.offsetTop-120;
+
+if(scrollY>=top){
+
+current=section.getAttribute("id");
+
+}
+
+});
+
+navLinks.forEach(link=>{
+
+link.style.background="transparent";
+
+if(link.getAttribute("href")==="#"+current){
+
+link.style.background="#1d1d1d";
+
+link.style.color="#55ff77";
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
